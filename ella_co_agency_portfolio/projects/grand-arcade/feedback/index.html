@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guest Feedback | The Grand Arcade</title>
+<meta name="description" content="Share your experience at The Grand Arcade Centre. Your feedback helps us make every visit better.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4b241d;--gold:#bd914c;--gold2:#e4c995;--ink:#28211d;--muted:#786f68;--cream:#fbf8f2;--white:#fff;--line:#e9e0d4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+.top{min-height:88vh;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(28,19,15,.82),rgba(28,19,15,.26)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;color:#fff}
+.top:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,13,10,.42),transparent 48%)}
+.nav{position:absolute;z-index:2;top:0;left:0;right:0;padding:25px 7vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.2)}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.mark{width:46px;height:46px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:"Playfair Display";font-size:19px}.logo strong{display:block;letter-spacing:.12em;font-size:13px}.logo small{display:block;letter-spacing:.25em;font-size:9px;opacity:.75;margin-top:4px}
+.nav a.cta{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);padding:11px 18px;border-radius:2px;font-size:12px;letter-spacing:.08em}
+.hero{position:relative;z-index:1;max-width:760px;padding:130px 8vw 90px}.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);font-weight:700}.hero h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(48px,7vw,88px);line-height:1.02;margin:22px 0}.hero p{max-width:490px;color:rgba(255,255,255,.83);font-size:16px;line-height:1.8}.goldbtn{display:inline-block;margin-top:24px;background:var(--gold);color:#fff;text-decoration:none;padding:15px 24px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+main{max-width:1160px;margin:auto;padding:85px 6vw}.intro{text-align:center;max-width:700px;margin:0 auto 48px}.intro .eyebrow{color:var(--gold)}h2{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(34px,4vw,48px);margin:12px 0 14px}.intro p{color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:stretch}.sidecard{background:var(--wine);color:#fff;padding:38px;position:relative;overflow:hidden}.sidecard:after{content:"GAC";position:absolute;right:-8px;bottom:-38px;font-family:"Playfair Display";font-size:120px;color:rgba(255,255,255,.06);font-weight:700}.sidecard .eyebrow{color:var(--gold2)}.sidecard h3{font:500 31px/1.15 "Playfair Display";margin:16px 0}.sidecard p{font-size:14px;line-height:1.8;color:rgba(255,255,255,.78)}.perks{list-style:none;padding:14px 0 0;margin:0}.perks li{padding:12px 0;border-top:1px solid rgba(255,255,255,.17);font-size:13px}.perks span{color:var(--gold2);margin-right:10px}
+.formcard{background:#fff;padding:38px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(65,42,26,.06)}.formcard h3{font:500 28px "Playfair Display";margin:0 0 8px}.sub{font-size:13px;color:var(--muted);margin:0 0 25px}.field{margin:18px 0}.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}.field input,.field textarea,.field select{width:100%;padding:14px 15px;border:1px solid var(--line);background:#fdfbf8;font:14px "DM Sans";color:var(--ink);outline:none;border-radius:0}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}textarea{min-height:120px;resize:vertical}
+.stars{display:flex;gap:8px;flex-direction:row-reverse;justify-content:flex-end}.stars input{display:none}.stars label{font-size:32px;color:#d8d0c5;cursor:pointer;line-height:1}.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}.submit{width:100%;border:0;background:var(--wine);color:#fff;padding:17px 20px;font:700 11px "DM Sans";letter-spacing:.16em;text-transform:uppercase;cursor:pointer;margin-top:10px}.submit:hover{background:#63362c}.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}.success{display:none;padding:16px;background:#f3eee4;border-left:3px solid var(--gold);font-size:13px;line-height:1.6;margin-top:16px}
+.quote{margin:70px auto 0;text-align:center;max-width:700px}.quote blockquote{font:italic 25px/1.5 "Playfair Display";color:var(--wine);margin:0}.quote p{color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+footer{background:#241a16;color:#fff;padding:35px 7vw;display:flex;justify-content:space-between;gap:20px;align-items:center}.footbrand{font:22px "Playfair Display";color:var(--gold2)}footer p{font-size:11px;color:rgba(255,255,255,.6);margin:5px 0}footer a{color:var(--gold2);font-size:12px;text-decoration:none}
+@media(max-width:760px){.top{min-height:78vh}.nav{padding:18px 6vw}.nav a.cta{padding:9px 11px;font-size:10px}.hero{padding:130px 7vw 70px}.grid{grid-template-columns:1fr}.sidecard,.formcard{padding:28px 24px}main{padding:65px 6vw}.row{grid-template-columns:1fr}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<section class="top">
+  <nav class="nav">
+    <a class="logo" href="#"><span class="mark">GAC</span><span><strong>THE GRAND ARCADE</strong><small>CENTRE · BULAWAYO</small></span></a>
+    <a class="cta" href="#feedback">SHARE FEEDBACK</a>
+  </nav>
+  <div class="hero">
+    <div class="eyebrow">A little time. A big difference.</div>
+    <h1>Your experience<br>matters to us.</h1>
+    <p>Thank you for spending time with us at The Grand Arcade. Tell us what you enjoyed, what we could do better, and how we can make your next visit even more memorable.</p>
+    <a class="goldbtn" href="#feedback">Tell us how we did&nbsp; ↗</a>
+  </div>
+</section>
+<main id="feedback">
+  <div class="intro">
+    <div class="eyebrow">The Grand Arcade · Guest feedback</div>
+    <h2>Help us make every visit better.</h2>
+    <p>Your honest feedback helps our team improve the food, service and atmosphere. It only takes a minute, and every response is appreciated.</p>
+  </div>
+  <div class="grid">
+    <aside class="sidecard">
+      <div class="eyebrow">Thank you for being here</div>
+      <h3>Good food.<br>Good company.<br>Better every time.</h3>
+      <p>Whether it was a quick bite, a catch-up with friends or a special occasion, we'd love to hear about your visit.</p>
+      <ul class="perks">
+        <li><span>✦</span> Tell us what went well</li>
+        <li><span>✦</span> Help us spot what needs attention</li>
+        <li><span>✦</span> Shape the experience for future guests</li>
+      </ul>
+    </aside>
+    <section class="formcard">
+      <h3>How was your visit?</h3>
+      <p class="sub">A few details will help us understand your experience.</p>
+      <form id="feedbackForm">
+        <div class="field">
+          <label>Overall experience</label>
+          <div class="stars" aria-label="Rate your experience">
+            <input id="star5" name="rating" type="radio" value="5" required><label for="star5" title="5 stars">★</label>
+            <input id="star4" name="rating" type="radio" value="4"><label for="star4" title="4 stars">★</label>
+            <input id="star3" name="rating" type="radio" value="3"><label for="star3" title="3 stars">★</label>
+            <input id="star2" name="rating" type="radio" value="2"><label for="star2" title="2 stars">★</label>
+            <input id="star1" name="rating" type="radio" value="1"><label for="star1" title="1 star">★</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="visit">What was your visit about?</label>
+          <select id="visit" name="visit" required>
+            <option value="">Select one</option><option>Dining in</option><option>Takeaway</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Celebration or group visit</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Tell us about your experience</label>
+          <textarea id="message" name="message" placeholder="What did you enjoy? Is there anything we could improve?" required></textarea>
+        </div>
+        <div class="row">
+          <div class="field"><label for="name">Your name <span style="color:#9b9187;font-weight:400">(optional)</span></label><input id="name" name="name" placeholder="Name"></div>
+          <div class="field"><label for="contact">Email or phone <span style="color:#9b9187;font-weight:400">(optional)</span></label><input id="contact" name="contact" placeholder="How can we reach you?"></div>
+        </div>
+        <button class="submit" type="submit">Submit feedback&nbsp; →</button>
+        <p class="note">Your contact details are optional. This sample page does not yet send or store responses; connect it to the restaurant's chosen inbox or feedback system before publishing.</p>
+        <div class="success" id="success">Thank you for taking the time to share your thoughts. Your feedback means a lot to The Grand Arcade.</div>
+      </form>
+    </section>
+  </div>
+  <div class="quote"><blockquote>“The best experiences are made even better when we listen.”</blockquote><p>Thank you for helping us grow</p></div>
+</main>
+<footer>
+  <div><div class="footbrand">The Grand Arcade</div><p>Good food. Good company. Memorable moments.</p></div>
+  <a href="#feedback">Back to feedback ↑</a>
+</footer>
+<script>
+document.getElementById('feedbackForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!this.reportValidity()) return;
+ document.getElementById('success').style.display='block';
+ document.getElementById('success').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>
